@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis Números ahora vive en Mi Mundo</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://mapiedra.github.io/mi-mundo/mis-numeros/">
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f4f1ea; color: #23313e;
+      font-family: 'Segoe UI Rounded', 'Arial Rounded MT Bold', system-ui, sans-serif; text-align: center; padding: 20px; box-sizing: border-box; }
+    .card { max-width: 520px; display: grid; gap: 18px; justify-items: center; }
+    .big { font-size: 90px; line-height: 1; }
+    h1 { margin: 0; font-size: 32px; }
+    p { margin: 0; font-size: 19px; color: #5f6b78; }
+    a { display: inline-block; padding: 18px 40px; border-radius: 999px; background: #6b4fa3; color: #fff; text-decoration: none; font-size: 26px; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="big" aria-hidden="true">🌍</div>
+    <h1>Mis Números se ha mudado a Mi Mundo</h1>
+    <p>Los mismos juegos, con todas tus estrellas y tu récord. Si la tenías instalada, instala la nueva desde allí.</p>
+    <a id="ir" href="https://mapiedra.github.io/mi-mundo/mis-numeros/">Ir a Mis Números ➜</a>
+  </div>
+  <script>
+    // Conserva el juego abierto (#/puzle…) y lleva a la dirección nueva.
+    var destino = 'https://mapiedra.github.io/mi-mundo/mis-numeros/' + location.hash;
+    document.getElementById('ir').href = destino;
+    // Quita el service worker viejo para que no siga sirviendo la versión anterior.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        rs.forEach(function (r) { if (r.scope.indexOf('/mis-numeros/') > -1) r.unregister(); });
+      });
+    }
+    setTimeout(function () { location.replace(destino); }, 2500);
+  </script>
+</body>
+</html>
